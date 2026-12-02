@@ -1,0 +1,53 @@
+{
+  "title": "Improved Lower and Upper Bounds for Alpern's Symmetric Rendezvous Value on the Line (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization proving 4199/1000 <= R_U <= R^s <= 425452/100000 (4.199 <= R_U <= R^s <= 4.25452) for Alpern's symmetric rendezvous value R^s and the directed-line symmetric rendezvous value R_U on the real line with initial distance 2. Simultaneously tightens both endpoints of the published benchmark interval (4.1520, 4.2574) of Han, Du, Vera, and Zuluaga (Operations Research 56(3), 2008; doi:10.1287/opre.1070.0439), cutting 47.3% of the gap. All five compared theorems use only the three standard Lean axioms (propext, Classical.choice, Quot.sound) with no sorry and no native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "rendezvous search",
+    "Alpern symmetric rendezvous",
+    "search games",
+    "copositive programming",
+    "Cholesky factorization",
+    "Markovian renewal"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1287/opre.1070.0439",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/S0363012993249195",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/S0363012993260707",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/S0363012996314130",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/b100809",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-1-4614-6825-7_14",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

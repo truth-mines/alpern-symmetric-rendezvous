@@ -1,0 +1,33 @@
+module
+
+public import AlpernRendezvous.UpperCertData
+
+/-!
+# Upper-Bound DP Certificate Shard: Prefix `MMPMM`
+
+Kernel-checked upper-triangular row-sum and distance-preserving verification for the 28
+generators with step prefix `MMPMM` (rows `[73, 101)`, 7994 pairs).
+-/
+
+set_option autoImplicit false
+
+@[expose] public section
+
+namespace AlpernRendezvous
+
+private theorem first_slice : checkRowsRange 73 11 = true := by
+  decide +kernel
+private theorem middle_slice : checkRowsRange 84 12 = true := by
+  decide +kernel
+private theorem last_slice : checkRowsRange 96 5 = true := by
+  decide +kernel
+
+theorem upperCert_prefix_MMPMM : checkRowsRange 73 28 = true := by
+  have h0 : checkRowsRange 73 11 = true := first_slice
+  have h1 : checkRowsRange 73 23 = true :=
+    checkRowsRange_add 73 11 12 h0 middle_slice
+  have h2 : checkRowsRange 73 28 = true :=
+    checkRowsRange_add 73 23 5 h1 last_slice
+  exact h2
+
+end AlpernRendezvous

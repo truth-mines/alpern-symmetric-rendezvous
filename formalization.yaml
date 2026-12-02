@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Improved Lower and Upper Bounds for Alpern's Symmetric Rendezvous Value on the Line
+  description: >-
+    Self-contained Lean 4.35.0 formalization proving 4199/1000 <= R_U <= R^s <= 425452/100000
+    (4.199 <= R_U <= R^s <= 4.25452) for Alpern's symmetric rendezvous value R^s and the
+    directed-line symmetric rendezvous value R_U on the real line with initial distance 2.
+    Simultaneously tightens both endpoints of the published benchmark interval (4.1520, 4.2574)
+    of Han, Du, Vera, and Zuluaga (Operations Research 56(3), 2008; doi:10.1287/opre.1070.0439),
+    reducing the open interval width from 0.1054 to 0.05552 (cutting 47.3% of the gap). All five
+    compared theorems are proved over continuous-time Borel probability measures on unit-speed
+    paths using only the three standard Lean axioms (propext, Classical.choice, Quot.sound) with
+    no sorry and no native_decide.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.OC
+  - math.CO
+  - math.PR
+  msc2020:
+  - 90B40
+  - 91A05
+  - 90C22
+  - 60K05
+sources:
+- title: >-
+    Improved lower and upper bounds for Alpern's symmetric rendezvous value on the line via
+    exact Z2-symmetric Cholesky copositive duality and distance-preserving Markovian cliques
+  type: original-proof
+  relationship: other
+  note: >-
+    Self-contained Lean 4.35.0 formalization establishing 4199/1000 <= R_U <= R^s <= 425452/100000
+    in continuous time without assuming existence of an optimal mixed strategy. The lower bound
+    combines directed-line diagonal-coordinate grid domination, elementary restricted-measure
+    finite-horizon reduction (Han-Du-Vera-Zuluaga Lemma 4), and an exact n = 9 (K = 256,
+    B = 100000) Z2-symmetric integer Cholesky copositive certificate verified across 11
+    zero-Mathlib-import shards via Kronecker-packed pure-kernel decide +kernel. The upper bound
+    combines an infinite-product n-Markovian renewal theorem with an exact n = 18 372-generator
+    distance-preserving clique (D = 10000, exact expected meeting time 1697999546 / 399105172)
+    verified across 12 zero-Mathlib-import shards via decide +kernel. Automated prior-art checks
+    on 2026-12-02 across OpenAlex, arXiv, GitHub, Palomar, and LeftToSolve found no published
+    bound beating the (4.1520, 4.2574) interval of Han, Du, Vera, and Zuluaga (2008); global
+    novelty beyond searched indexed sources as of 2026-12-02 is not claimed.
+- title: Improved Bounds for the Symmetric Rendezvous Value on the Line
+  authors:
+  - Qiaoming Han
+  - Donglei Du
+  - Juan Vera
+  - Luis F. Zuluaga
+  id: https://doi.org/10.1287/opre.1070.0439
+  type: paper
+  location: Operations Research 56(3) (2008), pp. 772-782
+  relationship: background
+  note: >-
+    Introduces the grid domination reduction, the finite-horizon fractional quadratic program for
+    R_U, and the distance-preserving Markovian renewal framework, proving 4.1520 < R_U <= R^s <
+    4.2574 and conjecturing R^s = 4.25.
+- title: The Rendezvous Search Problem
+  authors:
+  - Steve Alpern
+  id: https://doi.org/10.1137/S0363012993249195
+  type: paper
+  location: SIAM Journal on Control and Optimization 33(3) (1995), pp. 673-683
+  relationship: background
+  note: Introduces the symmetric rendezvous search problem on the line and proves R^s <= 5.
+- title: Rendezvous Search on the Line with Indistinguishable Players
+  authors:
+  - Edward J. Anderson
+  - Skander Essegaier
+  id: https://doi.org/10.1137/S0363012993260707
+  type: paper
+  location: SIAM Journal on Control and Optimization 33(6) (1995), pp. 1637-1642
+  relationship: background
+  note: Proves the upper bound R^s <= 4.5678 for symmetric rendezvous on the line.
+- title: >-
+    Rendezvous on the Line when the Players' Initial Distance is Given by an Unknown Probability
+    Distribution
+  authors:
+  - Vic Baston
+  - Shmuel Gal
+  id: https://doi.org/10.1137/S0363012996314130
+  type: paper
+  location: SIAM Journal on Control and Optimization 36(6) (1998), pp. 1880-1889
+  relationship: background
+  note: Studies rendezvous on the line for unknown initial distance distributions.
+- title: "Note: Two rendezvous search problems on the line"
+  authors:
+  - Vic Baston
+  type: paper
+  location: Naval Research Logistics 46(3) (1999), pp. 335-340
+  relationship: background
+  note: Improves the symmetric rendezvous upper bound on the line to R^s <= 4.4182.
+- title: The Theory of Search Games and Rendezvous
+  authors:
+  - Steve Alpern
+  - Shmuel Gal
+  id: https://doi.org/10.1007/b100809
+  type: book
+  location: >-
+    International Series in Operations Research & Management Science, Vol. 55, Kluwer Academic
+    Publishers (2003)
+  relationship: background
+  note: Standard monograph on search games and symmetric and asymmetric rendezvous problems.
+- title: Ten Open Problems in Rendezvous Search
+  authors:
+  - Steve Alpern
+  id: https://doi.org/10.1007/978-1-4614-6825-7_14
+  type: paper
+  location: "In: Search Theory, Springer (2013), pp. 223-230"
+  relationship: background
+  note: Surveys open problems in rendezvous search, including determining R^s on the line.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all five compared theorems using only the
+    three standard Lean axioms (propext, Classical.choice, Quot.sound) and pure-kernel reduction
+    (no native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Lean 4.35.0 formalization, exact integer SDP/Cholesky and Markovian clique certificate
+      search, and automated statement/axiom audits under human supervision.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated statement fidelity, multi-model code audit, axiom audit, and 6-kernel Palomar Comparator verification
+  notes: No independent human peer review has been performed yet.
+alignment:
+  namespace: AlpernRendezvous
+  statements:
+  - source: Directed-line lower bound on symmetric rendezvous value (R_U <= R^s)
+    lean: AlpernRendezvous.directedRendezvousValue_le_symmetricRendezvousValue
+    module: Challenge
+    status: proved
+    note: >-
+      Proves directedRendezvousValue <= symmetricRendezvousValue via random orientation reversal.
+  - source: Directed-line symmetric rendezvous lower bound (4199 / 1000 <= R_U)
+    lean: AlpernRendezvous.directedRendezvousValue_ge
+    module: Challenge
+    status: proved
+    note: >-
+      Proves ENNReal.ofReal (4199 / 1000) <= directedRendezvousValue via the n = 9 Z2-symmetric
+      integer Cholesky certificate.
+  - source: Undirected symmetric rendezvous lower bound (4199 / 1000 <= R^s)
+    lean: AlpernRendezvous.symmetricRendezvousValue_ge
+    module: Challenge
+    status: proved
+    note: >-
+      Proves ENNReal.ofReal (4199 / 1000) <= symmetricRendezvousValue from R_U >= 4.199 and
+      R_U <= R^s.
+  - source: Undirected symmetric rendezvous upper bound (R^s <= 425452 / 100000)
+    lean: AlpernRendezvous.symmetricRendezvousValue_le
+    module: Challenge
+    status: proved
+    note: >-
+      Proves symmetricRendezvousValue <= ENNReal.ofReal (425452 / 100000) via the n = 18
+      distance-preserving 372-generator Markovian renewal strategy (exact 1697999546 / 399105172).
+  - source: Combined symmetric rendezvous enclosure (4.199 <= R^s <= 4.25452)
+    lean: AlpernRendezvous.symmetricRendezvousValue_bounds
+    module: Challenge
+    status: proved
+    note: >-
+      Combines symmetricRendezvousValue_ge and symmetricRendezvousValue_le into the joint
+      enclosure 4199 / 1000 <= R^s <= 425452 / 100000.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
