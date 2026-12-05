@@ -24,7 +24,7 @@ This formalization simultaneously tightens both endpoints of the published bench
 
 ### Compared master theorem
 
-[`Challenge.lean`](Challenge.lean) declares the minimal Mathlib-only definitions and a single Palomar Comparator-checked master theorem **`AlpernRendezvous.alpern_symmetric_rendezvous_bounds`** ([`AlpernRendezvous/Main.lean`](AlpernRendezvous/Main.lean)), verified with zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero warnings in solution modules, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+[`Challenge.lean`](Challenge.lean) declares the project's minimal continuous-time definitions using Mathlib (`PureStrategy`, `MixedStrategy`, `orientedMeetingTime`, `symmMeetingTime`, `dirMeetingTime`, `symmetricRendezvousValue`, `directedRendezvousValue`) and a single Palomar Comparator-checked master theorem **`AlpernRendezvous.alpern_symmetric_rendezvous_bounds`** ([`AlpernRendezvous/Main.lean`](AlpernRendezvous/Main.lean)), verified with zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero warnings in solution modules, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 ```lean
 theorem AlpernRendezvous.alpern_symmetric_rendezvous_bounds :
