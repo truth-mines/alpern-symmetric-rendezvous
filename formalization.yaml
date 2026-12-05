@@ -12,9 +12,9 @@ project:
     reducing the open interval width from 0.1054 to 0.05552 (cutting 47.3% of the gap). The single
     Palomar Comparator-checked master theorem AlpernRendezvous.alpern_symmetric_rendezvous_bounds
     in Challenge.lean (together with the five individual component and enclosure theorems in the
-    solution modules) is proved over continuous-time Borel probability measures on unit-speed paths
-    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound) with no sorry
-    and no native_decide.
+    solution modules) is proved over continuous-time Borel probability measures on paths with speed
+    at most one using only the three standard Lean axioms (propext, Classical.choice, Quot.sound)
+    with no sorry and no native_decide.
   authors:
     - Toru Tanaka
   responsible_maintainers:
@@ -31,24 +31,6 @@ classification:
     - 90C22
     - 60K05
 sources:
-  - title: >-
-      Improved lower and upper bounds for Alpern's symmetric rendezvous value on the line via
-      exact Z2-symmetric Cholesky copositive duality and distance-preserving Markovian cliques
-    type: original-proof
-    relationship: other
-    note: >-
-      Self-contained Lean 4.35.0 formalization establishing 4199/1000 <= R_U <= R^s <= 425452/100000
-      in continuous time without assuming existence of an optimal mixed strategy. The lower bound
-      combines directed-line diagonal-coordinate grid domination, elementary restricted-measure
-      finite-horizon reduction (Han-Du-Vera-Zuluaga Lemma 4), and an exact n = 9 (K = 256,
-      B = 100000) Z2-symmetric integer Cholesky copositive certificate verified across 11
-      zero-Mathlib-import shards via Kronecker-packed pure-kernel decide +kernel. The upper bound
-      combines an infinite-product n-Markovian renewal theorem with an exact n = 18 372-generator
-      distance-preserving clique (D = 10000, exact expected meeting time 1697999546 / 399105172)
-      verified across 12 zero-Mathlib-import shards via decide +kernel. Automated prior-art checks
-      on 2026-12-02 across OpenAlex, arXiv, GitHub, Palomar, and LeftToSolve found no published
-      bound beating the (4.1520, 4.2574) interval of Han, Du, Vera, and Zuluaga (2008); global
-      novelty beyond searched indexed sources as of 2026-12-02 is not claimed.
   - title: "Improved Bounds for the Symmetric Rendezvous Value on the Line"
     authors:
       - Qiaoming Han
@@ -58,11 +40,21 @@ sources:
     id: "https://doi.org/10.1287/opre.1070.0439"
     type: paper
     location: "Operations Research 56(3) (2008), pp. 772-782"
-    relationship: background
+    relationship: adapts
     note: >-
       Introduces the grid domination reduction, the finite-horizon fractional quadratic program for
-      R_U, and the distance-preserving Markovian renewal framework, proving 4.1520 < R_U <= R^s <
-      4.2574 and conjecturing R^s = 4.25.
+      R_U, the comparison R_U <= R^s, and the distance-preserving Markovian renewal framework,
+      proving 4.1520 < R_U <= R^s < 4.2574 and conjecturing R^s = 4.25. This formalization adapts
+      that framework in continuous time (without assuming existence of an optimal mixed strategy)
+      and tightens both numerical endpoints to 4199/1000 <= R_U <= R^s <= 425452/100000 via two
+      new kernel-checked certificates: an exact n = 9 (K = 256, B = 100000) Z2-symmetric integer
+      Cholesky copositive certificate (11 zero-Mathlib-import shards via Kronecker-packed
+      decide +kernel) raising the lower bound from 4.1520 to 4.199, and an exact n = 18
+      372-generator distance-preserving Markovian clique (D = 10000, exact expected meeting time
+      1697999546 / 399105172, 12 zero-Mathlib-import shards via decide +kernel) lowering the upper
+      bound from 4.2574 to 4.25452. Automated prior-art checks on 2026-12-02 across OpenAlex,
+      arXiv, GitHub, Palomar, and LeftToSolve found no published bound beating the (4.1520, 4.2574)
+      interval; global novelty beyond searched indexed sources as of 2026-12-02 is not claimed.
   - title: "The Rendezvous Search Problem"
     authors:
       - Steve Alpern
