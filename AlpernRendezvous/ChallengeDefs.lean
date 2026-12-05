@@ -12,7 +12,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 /-!
 # Shared Core Definitions for Alpern's Symmetric Rendezvous Value on the Line
 
-Minimal Mathlib-only definitions referenced by the headline theorems in `Challenge.lean`.
+Minimal Mathlib-only definitions referenced by the compared master theorem in `Challenge.lean`.
 Keep imports and declarations byte-identical with `Challenge.lean`.
 -/
 

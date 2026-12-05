@@ -12,19 +12,8 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 /-!
 # Improved Lower and Upper Bounds for Alpern's Symmetric Rendezvous Value on the Line
 
-Standalone Lean 4.35.0 challenge statements for Palomar Comparator verification.
-
-Two identical players start at distance `2` on `ℝ` with independent uniform initial orientations
-`δ₁, δ₂ ∈ {-1, +1}`, move at speed at most `1` along continuous paths `PureStrategy`, and share
-the same Borel probability measure `x : MixedStrategy`. This challenge states five theorems
-establishing `4199 / 1000 ≤ R_U ≤ R^s ≤ 425452 / 100000`:
-
-1. `AlpernRendezvous.directedRendezvousValue_le_symmetricRendezvousValue`: `R_U ≤ R^s`.
-2. `AlpernRendezvous.directedRendezvousValue_ge`: `4199 / 1000 ≤ R_U`.
-3. `AlpernRendezvous.symmetricRendezvousValue_ge`: `4199 / 1000 ≤ R^s`.
-4. `AlpernRendezvous.symmetricRendezvousValue_le`: `R^s ≤ 425452 / 100000`.
-5. `AlpernRendezvous.symmetricRendezvousValue_bounds`:
-   `4199 / 1000 ≤ R^s ∧ R^s ≤ 425452 / 100000`.
+Standalone Lean 4.35.0 challenge establishing `4199 / 1000 ≤ R_U ≤ R^s ≤ 425452 / 100000`
+(`4.199 ≤ R_U ≤ R^s ≤ 4.25452`) for Alpern's symmetric rendezvous value on `ℝ` (initial distance `2`).
 -/
 
 set_option autoImplicit false
@@ -95,38 +84,13 @@ noncomputable def symmetricRendezvousValue : ℝ≥0∞ :=
 noncomputable def directedRendezvousValue : ℝ≥0∞ :=
   ⨅ x : MixedStrategy, dirExpectedTime x
 
-section HeadlineTheorems
-
-/-- Directed-line lower bound: `R_U ≤ R^s`. -/
-theorem directedRendezvousValue_le_symmetricRendezvousValue :
-    directedRendezvousValue ≤ symmetricRendezvousValue := by
-  sorry
-
-/-- Lower bound on the directed-line symmetric rendezvous value `R_U`:
-`4199 / 1000 = 4.199 ≤ R_U`. -/
-theorem directedRendezvousValue_ge :
-    ENNReal.ofReal (4199 / 1000) ≤ directedRendezvousValue := by
-  sorry
-
-/-- Lower bound on Alpern's symmetric rendezvous value on the line:
-`4199 / 1000 = 4.199 ≤ R^s`. -/
-theorem symmetricRendezvousValue_ge :
-    ENNReal.ofReal (4199 / 1000) ≤ symmetricRendezvousValue := by
-  sorry
-
-/-- Upper bound on Alpern's symmetric rendezvous value on the line:
-`R^s ≤ 425452 / 100000 = 4.25452`. -/
-theorem symmetricRendezvousValue_le :
-    symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000) := by
-  sorry
-
-/-- Combined enclosure `4.199 ≤ R^s ≤ 4.25452` for Alpern's symmetric rendezvous value on
-the line. -/
-theorem symmetricRendezvousValue_bounds :
-    ENNReal.ofReal (4199 / 1000) ≤ symmetricRendezvousValue ∧
+/-- **Alpern's symmetric rendezvous value on the line**:
+`4199 / 1000 ≤ R_U ≤ R^s ≤ 425452 / 100000` (`4.199 ≤ R_U ≤ R^s ≤ 4.25452`), simultaneously
+tightening both endpoints of Han–Du–Vera–Zuluaga (2008)'s `(4.1520, 4.2574)` interval. -/
+theorem alpern_symmetric_rendezvous_bounds :
+    ENNReal.ofReal (4199 / 1000) ≤ directedRendezvousValue ∧
+      directedRendezvousValue ≤ symmetricRendezvousValue ∧
       symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000) := by
   sorry
-
-end HeadlineTheorems
 
 end AlpernRendezvous

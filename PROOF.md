@@ -59,4 +59,4 @@ Following Han, Du, Vera, and Zuluaga (*Operations Research* 56(3), 2008, Theorem
 - `UpperCert.lean` proves decoding soundness for the packed scanners, invokes `symmetricRendezvousValue_le_markov`, and concludes
   $$R^s \le \frac{1697999546}{4 \cdot 10000^2 - 894828} = \frac{1697999546}{399105172} < \frac{425452}{100000}$$
   (`symmetricRendezvousValue_le`).
-- `Main.lean` combines both halves into `symmetricRendezvousValue_bounds`.
+- `Main.lean` combines both halves into `symmetricRendezvousValue_bounds` and assembles the single Palomar Comparator-checked master theorem `alpern_symmetric_rendezvous_bounds` (`4199 / 1000 ≤ R_U ∧ R_U ≤ R^s ∧ R^s ≤ 425452 / 100000`).

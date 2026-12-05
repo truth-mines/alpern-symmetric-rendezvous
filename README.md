@@ -22,15 +22,26 @@ This formalization simultaneously tightens both endpoints of the published bench
 | Upper bound on $R^s$ | $4.2574$ ($n = 15$, 128 generators) | $\frac{425452}{100000} = 4.25452$ ($n = 18$, 372 generators, exact $\frac{1697999546}{399105172} \approx 4.25451652$) | $-0.00288$ |
 | Open interval width | $0.1054$ | $0.05552$ | $-47.3\%$ |
 
-All five compared theorems in `Challenge.lean` are verified with zero `sorry`, zero `native_decide`, zero warnings in solution modules, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+### Compared master theorem
 
-| Theorem | Statement |
-| :--- | :--- |
-| `AlpernRendezvous.directedRendezvousValue_le_symmetricRendezvousValue` | `directedRendezvousValue ≤ symmetricRendezvousValue` |
-| `AlpernRendezvous.directedRendezvousValue_ge` | `ENNReal.ofReal (4199 / 1000) ≤ directedRendezvousValue` |
-| `AlpernRendezvous.symmetricRendezvousValue_ge` | `ENNReal.ofReal (4199 / 1000) ≤ symmetricRendezvousValue` |
-| `AlpernRendezvous.symmetricRendezvousValue_le` | `symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000)` |
-| `AlpernRendezvous.symmetricRendezvousValue_bounds` | `ENNReal.ofReal (4199 / 1000) ≤ symmetricRendezvousValue ∧ symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000)` |
+[`Challenge.lean`](Challenge.lean) declares the minimal Mathlib-only definitions and a single Palomar Comparator-checked master theorem **`AlpernRendezvous.alpern_symmetric_rendezvous_bounds`** ([`AlpernRendezvous/Main.lean`](AlpernRendezvous/Main.lean)), verified with zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero warnings in solution modules, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+
+```lean
+theorem AlpernRendezvous.alpern_symmetric_rendezvous_bounds :
+    ENNReal.ofReal (4199 / 1000) ≤ directedRendezvousValue ∧
+      directedRendezvousValue ≤ symmetricRendezvousValue ∧
+      symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000)
+```
+
+All five individual component and enclosure theorems also remain proved and exported in the solution modules:
+
+| Theorem | Module | Statement |
+| :--- | :--- | :--- |
+| `AlpernRendezvous.directedRendezvousValue_le_symmetricRendezvousValue` | `AlpernRendezvous/Defs.lean` | `directedRendezvousValue ≤ symmetricRendezvousValue` |
+| `AlpernRendezvous.directedRendezvousValue_ge` | `AlpernRendezvous/Main.lean` | `ENNReal.ofReal (4199 / 1000) ≤ directedRendezvousValue` |
+| `AlpernRendezvous.symmetricRendezvousValue_ge` | `AlpernRendezvous/Main.lean` | `ENNReal.ofReal (4199 / 1000) ≤ symmetricRendezvousValue` |
+| `AlpernRendezvous.symmetricRendezvousValue_le` | `AlpernRendezvous/UpperCert.lean` | `symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000)` |
+| `AlpernRendezvous.symmetricRendezvousValue_bounds` | `AlpernRendezvous/Main.lean` | `ENNReal.ofReal (4199 / 1000) ≤ symmetricRendezvousValue ∧ symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000)` |
 
 ## Background
 
@@ -56,7 +67,7 @@ See [`PROOF.md`](PROOF.md) for the mathematical and Lean module walkthrough.
 
 ## Repository layout
 
-- `Challenge.lean` — Standalone challenge file stating the 5 headline theorems with `sorry` stubs for Palomar Comparator verification.
+- `Challenge.lean` — Standalone challenge file declaring the core definitions and the single compared master theorem `AlpernRendezvous.alpern_symmetric_rendezvous_bounds` (`sorry` stub) for Palomar Comparator verification.
 - `Solution.lean` — Solution entrypoint exporting `AlpernRendezvous`.
 - `AlpernRendezvous.lean` — Package root importing `AlpernRendezvous.Main`.
 - `AlpernRendezvous/ChallengeDefs.lean` — Minimal definitions kept byte-identical with `Challenge.lean`.
@@ -66,7 +77,7 @@ See [`PROOF.md`](PROOF.md) for the mathematical and Lean module walkthrough.
 - `AlpernRendezvous/KroneckerDot.lean`, `LowerCertData.lean`, `LowerCertPrefix*.lean` (11 files), `LowerCert.lean` — Pure-kernel $n = 9$ lower-bound certificate.
 - `AlpernRendezvous/MarkovianUpper.lean` — Infinite-product $n$-Markovian renewal upper bound.
 - `AlpernRendezvous/UpperCertData.lean`, `UpperCertPrefix*.lean` (12 files), `UpperCert.lean` — Pure-kernel $n = 18$ 372-generator upper-bound certificate.
-- `AlpernRendezvous/Main.lean` — Headline theorems `directedRendezvousValue_ge`, `symmetricRendezvousValue_ge`, and `symmetricRendezvousValue_bounds`.
+- `AlpernRendezvous/Main.lean` — Proves `directedRendezvousValue_ge`, `symmetricRendezvousValue_ge`, `symmetricRendezvousValue_bounds`, and the compared master theorem `alpern_symmetric_rendezvous_bounds`.
 - `comparator.json`, `formalization.yaml`, `.zenodo.json`, `.github/workflows/palomar-preflight.yml` — Palomar Comparator and Zenodo metadata.
 
 ## Verification
@@ -76,7 +87,7 @@ With Lean `v4.35.0` (managed by `elan`):
 ```bash
 lake exe cache get
 lake build Challenge Solution
-lake comparator --paranoid --inadvisably-no-sandbox --config comparator.json
+lake comparator --config comparator.json
 ```
 
 All builds and checks complete with zero warnings in solution modules, zero `sorry` outside `Challenge.lean`, zero `native_decide`, and only `{propext, Classical.choice, Quot.sound}`.

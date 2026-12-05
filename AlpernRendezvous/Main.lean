@@ -7,13 +7,17 @@ public import AlpernRendezvous.UpperCert
 /-!
 # Headline Bounds for Alpern's Symmetric Rendezvous Value on the Line
 
-Assembles the formally proved lower and upper bounds:
+Assembles the formally proved lower and upper bounds, culminating in the single Palomar
+Comparator-checked master theorem `alpern_symmetric_rendezvous_bounds`:
 
 * `directedRendezvousValue_ge`: `4199 / 1000 ≤ R_U` (`4.199 ≤ R_U`) via the `n = 9`
   `Z₂`-symmetric integer Cholesky certificate (`LowerCert`, `DirectedLower`).
 * `symmetricRendezvousValue_ge`: `4199 / 1000 ≤ R^s` via `R_U ≤ R^s`.
 * `symmetricRendezvousValue_bounds`: `4199 / 1000 ≤ R^s ∧ R^s ≤ 425452 / 100000`,
   combining `symmetricRendezvousValue_ge` with `symmetricRendezvousValue_le` from `UpperCert`.
+* `alpern_symmetric_rendezvous_bounds`:
+  `4199 / 1000 ≤ R_U ∧ R_U ≤ R^s ∧ R^s ≤ 425452 / 100000`, combining `directedRendezvousValue_ge`,
+  `directedRendezvousValue_le_symmetricRendezvousValue`, and `symmetricRendezvousValue_le`.
 -/
 
 set_option autoImplicit false
@@ -48,5 +52,15 @@ theorem symmetricRendezvousValue_bounds :
     ENNReal.ofReal (4199 / 1000) ≤ symmetricRendezvousValue ∧
       symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000) :=
   ⟨symmetricRendezvousValue_ge, symmetricRendezvousValue_le⟩
+
+/-- **Alpern's symmetric rendezvous value on the line**:
+`4199 / 1000 ≤ R_U ≤ R^s ≤ 425452 / 100000` (`4.199 ≤ R_U ≤ R^s ≤ 4.25452`), simultaneously
+tightening both endpoints of Han–Du–Vera–Zuluaga (2008)'s `(4.1520, 4.2574)` interval. -/
+theorem alpern_symmetric_rendezvous_bounds :
+    ENNReal.ofReal (4199 / 1000) ≤ directedRendezvousValue ∧
+      directedRendezvousValue ≤ symmetricRendezvousValue ∧
+      symmetricRendezvousValue ≤ ENNReal.ofReal (425452 / 100000) :=
+  ⟨directedRendezvousValue_ge, directedRendezvousValue_le_symmetricRendezvousValue,
+    symmetricRendezvousValue_le⟩
 
 end AlpernRendezvous

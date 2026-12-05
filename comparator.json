@@ -2,11 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "AlpernRendezvous.directedRendezvousValue_le_symmetricRendezvousValue",
-    "AlpernRendezvous.directedRendezvousValue_ge",
-    "AlpernRendezvous.symmetricRendezvousValue_ge",
-    "AlpernRendezvous.symmetricRendezvousValue_le",
-    "AlpernRendezvous.symmetricRendezvousValue_bounds"
+    "AlpernRendezvous.alpern_symmetric_rendezvous_bounds"
   ],
   "definition_names": [],
   "permitted_axioms": [
